@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="hpc" tests="15" failures="2" errors="4" skipped="0"><testcase classname="test_placement" name="test_one_task_per_node" time="32.383" /><testcase classname="test_placement" name="test_exclusive_node_pinning" time="5.264" /><testcase classname="test_tasks" name="test_function_return_value" time="29.577" /><testcase classname="test_tasks" name="test_multiple_function_tasks_return_correct_values" time="17.377" /><testcase classname="test_tasks" name="test_executable_echo_on_first_node" time="2.942" /><testcase classname="test_tasks" name="test_concurrent_submission_all_nodes" time="6.086" /><testcase classname="test_telemetry" name="test_task_lifecycle_events_and_spans" time="12.164"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'opentelemetry'&quot;">rhapsody_session = &lt;rhapsody.api.session.Session object at 0x7fcee45b3650&gt;
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = &lt;LogCapture (WARNING)&gt;
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+&gt;       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820&gt;
+
+    async def start(self) -&gt; None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+&gt;       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError</error></testcase><testcase classname="test_telemetry" name="test_task_metrics_match_the_workload" time="0.000"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'opentelemetry'&quot;">rhapsody_session = &lt;rhapsody.api.session.Session object at 0x7fcee45b3650&gt;
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = &lt;LogCapture (WARNING)&gt;
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+&gt;       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820&gt;
+
+    async def start(self) -&gt; None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+&gt;       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError</error></testcase><testcase classname="test_telemetry" name="test_resource_updates_cover_every_node" time="0.000"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'opentelemetry'&quot;">rhapsody_session = &lt;rhapsody.api.session.Session object at 0x7fcee45b3650&gt;
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = &lt;LogCapture (WARNING)&gt;
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+&gt;       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820&gt;
+
+    async def start(self) -&gt; None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+&gt;       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError</error></testcase><testcase classname="test_telemetry" name="test_jsonl_checkpoint_matches_memory" time="1.325"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'opentelemetry'&quot;">rhapsody_session = &lt;rhapsody.api.session.Session object at 0x7fcee45b3650&gt;
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = &lt;LogCapture (WARNING)&gt;
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+&gt;       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820&gt;
+
+    async def start(self) -&gt; None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+&gt;       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError</error></testcase><testcase classname="test_scale" name="test_10k_function_tasks" time="0" /><testcase classname="test_scale" name="test_1k_executable_tasks" time="0" /><testcase classname="test_scale" name="test_mixed_function_and_executable_tasks" time="0" /><testcase classname="test_scale" name="launcher" time="0"><failure message="test_scale exceeded its budget of 300 s; test_wave_submission_stability was still running">test_scale exceeded its budget of 300 s; test_wave_submission_stability was still running
+
+Log (end):
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- ~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: ~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/source/tests/integration/test-hpc/dragon
+configfile: pytest.ini
+plugins: asyncio-1.5.0, typeguard-4.6.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=module, asyncio_default_test_loop_scope=module
+collecting ... collected 4 items
+
+../source/tests/integration/test-hpc/dragon/test_scale.py::test_10k_function_tasks 
+-------------------------------- live log setup --------------------------------
+INFO     api_setup:api_setup.py:325 connecting to infrastructure from 2166779
+INFO     api_setup:api_setup.py:363 debug entry hooked
+PASSED                                                                   [ 25%]
+../source/tests/integration/test-hpc/dragon/test_scale.py::test_1k_executable_tasks PASSED [ 50%]
+../source/tests/integration/test-hpc/dragon/test_scale.py::test_mixed_function_and_executable_tasks PASSED [ 75%]
+../source/tests/integration/test-hpc/dragon/test_scale.py::test_wave_submission_stability Detected an abnormal exit. Will attempt to clean up Dragon resources...
+Connect Unhandled exception: &lt;class 'paramiko.ssh_exception.SSHException'&gt; No authentication methods available
+Connect Unhandled exception: &lt;class 'paramiko.ssh_exception.SSHException'&gt; No authentication methods available
+No authentication methods available</failure></testcase><testcase classname="test_mpi" name="launcher" time="0"><failure message="test_mpi exceeded its budget of 300 s">test_mpi exceeded its budget of 300 s
+
+Log (end):
+Detected an abnormal exit. Will attempt to clean up Dragon resources...
+Connect Unhandled exception: &lt;class 'paramiko.ssh_exception.SSHException'&gt; No authentication methods available
+Connect Unhandled exception: &lt;class 'paramiko.ssh_exception.SSHException'&gt; No authentication methods available
+No authentication methods available</failure></testcase></testsuite></testsuites>

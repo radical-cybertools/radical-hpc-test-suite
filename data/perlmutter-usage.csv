@@ -1,4 +1,11 @@
 run_id,machine,version,suite,slurm_job_id,test_file,elapsed_s,cpu_percent,peak_memory_gb,submitted_at
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_ai_response_queues,46.0,0.4,0.34,2026-12-01T06:00:19Z
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_ai_telemetry,31.0,0.6,0.0,2026-12-01T06:00:19Z
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_mpi,817.0,0.0,0.09,2026-12-01T06:00:19Z
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_placement,71.0,6.3,5.9,2026-12-01T06:00:19Z
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_scale,3.0,0.1,0.0,2026-12-01T06:00:19Z
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_tasks,88.0,10.7,5.68,2026-12-01T06:00:19Z
+rhapsody-dragon-0.8.0-20261201T060019,perlmutter,0.8.0,CPU,62340416,test_telemetry,50.0,0.8,0.52,2026-12-01T06:00:19Z
 rhapsody-dragon-0.7.0-20261115T060015,perlmutter,0.7.0,CPU,61329266,test_mpi,694.0,15.1,11.8,2026-11-15T06:00:15Z
 rhapsody-dragon-0.7.0-20261115T060015,perlmutter,0.7.0,CPU,61329266,test_placement,69.0,5.7,5.94,2026-11-15T06:00:15Z
 rhapsody-dragon-0.7.0-20261115T060015,perlmutter,0.7.0,CPU,61329266,test_scale,3.0,0.1,0.0,2026-11-15T06:00:15Z

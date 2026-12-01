@@ -1,0 +1,185 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- ~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: ~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/source/tests/integration/test-hpc/dragon
+configfile: pytest.ini
+plugins: asyncio-1.5.0, typeguard-4.6.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=module, asyncio_default_test_loop_scope=module
+collecting ... collected 4 items
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_task_lifecycle_events_and_spans 
+-------------------------------- live log setup --------------------------------
+INFO     api_setup:api_setup.py:325 connecting to infrastructure from 2166510
+INFO     api_setup:api_setup.py:363 debug entry hooked
+ERROR                                                                    [ 25%]
+../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_task_metrics_match_the_workload ERROR [ 50%]
+../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_resource_updates_cover_every_node ERROR [ 75%]
+../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_jsonl_checkpoint_matches_memory ERROR [100%]
+
+==================================== ERRORS ====================================
+____________ ERROR at setup of test_task_lifecycle_events_and_spans ____________
+
+rhapsody_session = <rhapsody.api.session.Session object at 0x7fcee45b3650>
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = <LogCapture (WARNING)>
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+>       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820>
+
+    async def start(self) -> None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+>       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError
+------------------------------ Captured log setup ------------------------------
+INFO     api_setup:api_setup.py:325 connecting to infrastructure from 2166510
+INFO     api_setup:api_setup.py:363 debug entry hooked
+____________ ERROR at setup of test_task_metrics_match_the_workload ____________
+
+rhapsody_session = <rhapsody.api.session.Session object at 0x7fcee45b3650>
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = <LogCapture (WARNING)>
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+>       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820>
+
+    async def start(self) -> None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+>       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError
+___________ ERROR at setup of test_resource_updates_cover_every_node ___________
+
+rhapsody_session = <rhapsody.api.session.Session object at 0x7fcee45b3650>
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = <LogCapture (WARNING)>
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+>       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820>
+
+    async def start(self) -> None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+>       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError
+____________ ERROR at setup of test_jsonl_checkpoint_matches_memory ____________
+
+rhapsody_session = <rhapsody.api.session.Session object at 0x7fcee45b3650>
+topology = [{'huid': 882709831697282443, 'hostname': 'nid005228', 'gpus': [], 'num_gpus': 0}, {'huid': 7686206716893263205, 'hostname': 'nid005263', 'gpus': [], 'num_gpus': 0}]
+artifact_dir = PosixPath('~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/hpc-artifacts/test_telemetry')
+log_capture = <LogCapture (WARNING)>
+
+    @pytest.fixture(scope="module")
+    async def run(rhapsody_session, topology, artifact_dir, log_capture):
+        """Run the workload with telemetry on and stop telemetry once.
+    
+        Returns what the tests read.
+        """
+        from dragon.infrastructure.policy import Policy
+    
+        from rhapsody.api import ComputeTask
+    
+        events = []
+>       telemetry = await rhapsody_session.start_telemetry(
+            checkpoint_path=str(artifact_dir), resource_poll_interval=1.0
+        )
+
+../source/tests/integration/test-hpc/dragon/test_telemetry.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/api/session.py:387: in start_telemetry
+    await self._telemetry.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rhapsody.telemetry.manager.TelemetryManager object at 0x7fcee45d5820>
+
+    async def start(self) -> None:
+        """Start the telemetry manager: set up OTel SDK, open checkpoint file, start loops."""
+        if self._running:
+            return  # already started: a second dispatch loop would be orphaned
+        self._stopped = False
+>       from opentelemetry.sdk.metrics import MeterProvider
+E       ModuleNotFoundError: No module named 'opentelemetry'
+
+~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/venv/lib/python3.12/site-packages/rhapsody/telemetry/manager.py:251: ModuleNotFoundError
+- generated xml file: ~/.hpc-monitor-grafana/perlmutter/runs/rhapsody-dragon-0.8.0-20261201T060019/groups/test_telemetry.xml -
+=========================== short test summary info ============================
+ERROR ../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_task_lifecycle_events_and_spans
+ERROR ../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_task_metrics_match_the_workload
+ERROR ../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_resource_updates_cover_every_node
+ERROR ../source/tests/integration/test-hpc/dragon/test_telemetry.py::test_jsonl_checkpoint_matches_memory
+============================== 4 errors in 16.75s ==============================
